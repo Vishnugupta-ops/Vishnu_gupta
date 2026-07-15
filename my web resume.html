@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishnu Gupta - Resume</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .header-text h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        .header-text p {
+            font-size: 1.1rem;
+            color: #93c5fd;
+            font-weight: 400;
+        }
+
+        .profile-img-container {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        /* Left Column */
+        .objective-text {
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .edu-item {
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary-color);
+        }
+
+        .edu-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .edu-inst {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .edu-year {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 500;
+            background: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        /* Right Column / Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            word-break: break-all;
+        }
+
+        .contact-list i {
+            color: var(--primary-color);
+            width: 20px;
+            text-align: center;
+        }
+
+        .skill-tag, .lang-tag {
+            display: inline-block;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .strength-list {
+            list-style: none;
+        }
+
+        .strength-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .strength-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Declaration Styling */
+        .declaration-section {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 20px;
+        }
+
+        .declaration-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        .signature-area {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .signature-line {
+            display: inline-block;
+            width: 150px;
+            border-top: 1px solid var(--text-dark);
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 30px 20px;
+            }
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 30px 20px;
+            }
+            .sidebar {
+                order: -1; /* Sidebar details shift to top on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-text">
+                <h1>VISHNU GUPTA</h1>
+                <p>B.Sc. IT Student</p>
+            </div>
+            <div class="profile-img-container">
+                <!-- Apni photo ka naam 'profile.jpg' rakhkar same folder me save karein -->
+                 <img src="my pphoto.jpeg" alt="my photo" class="profile-pic">
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            
+            <!-- Left Column -->
+            <div class="left-col">
+                <section>
+                    <h2 class="section-title"><i class="fa-solid fa-user"></i> Career Objective</h2>
+                    <p class="objective-text">
+                        Motivated and enthusiastic B.Sc. IT student with a strong foundation in database management. Seeking an opportunity to apply my knowledge and grow in a dynamic IT environment while contributing positively to organizational goals.
+                    </p>
+                </section>
+
+                <section>
+                    <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Educational Background</h2>
+                    
+                    <div class="edu-item">
+                        <div class="edu-title">Bachelor of Science in Information Technology (B.Sc. IT)</div>
+                        <div class="edu-inst">Mumbai University (Currently in Second Year | Sem 1 & 2 Passed)</div>
+                        <span class="edu-year">2024 - 2025</span>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Higher Secondary Certificate (HSC) – Commerce Stream</div>
+                        <div class="edu-inst">Maharashtra State Board (Subjects: Mathematics, IT)</div>
+                        <span class="edu-year">Passed in 2024</span>
+                    </div>
+
+                    <div class="edu-item">
+                        <div class="edu-title">Secondary School Certificate (SSC)</div>
+                        <div class="edu-inst">Maharashtra State Board</div>
+                        <span class="edu-year">Passed in 2022</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column / Sidebar -->
+            <div class="sidebar">
+                <section>
+                    <h2 class="section-title"><i class="fa-solid fa-address-book"></i> Contact Info</h2>
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-phone"></i> 8976686555</li>
+                        <li><i class="fa-solid fa-envelope"></i> vg9224285606@gmail.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> Maharashtra, India</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</h2>
+                    <div>
+                        <span class="skill-tag">MySQL Workbench (Basic)</span>
+                        <span class="skill-tag">MS Word</span>
+                        <span class="skill-tag">MS Excel</span>
+                        <span class="skill-tag">PowerPoint</span>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="section-title"><i class="fa-solid fa-star"></i> Strengths</h2>
+                    <ul class="strength-list">
+                        <li>Quick learner & adaptive to new technologies</li>
+                        <li>Good communication skills</li>
+                        <li>Team collaboration</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="section-title"><i class="fa-solid fa-language"></i> Languages</h2>
+                    <div>
+                        <span class="lang-tag">English</span>
+                        <span class="lang-tag">Hindi</span>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Declaration Section -->
+            <div class="declaration-section">
+                <h2 class="section-title"><i class="fa-solid fa-pen-nib"></i> Declaration</h2>
+                <p class="declaration-text">
+                    I hereby declare that the information provided above is true to the best of my knowledge and belief.
+                </p>
+                <div class="signature-area">
+                    <div class="signature-line"></div>
+                    <p style="font-weight: 500; margin-top: 5px;">Vishnu Gupta</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
